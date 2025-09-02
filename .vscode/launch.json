@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "UV: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uv",
+            "args": ["run", "${file}"],
+            "console": "integratedTerminal",
+            "env": {
+                "DISPLAY": ":0"
+            }
+        },
+        {
+            "name": "UV: Example App",
+            "type": "debugpy", 
+            "request": "launch",
+            "module": "uv",
+            "args": ["run", "run_app.py"],
+            "console": "integratedTerminal",
+            "env": {
+                "DISPLAY": ":0"
+            }
+        },
+        {
+            "name": "UV: Example App (Direct)",
+            "type": "debugpy",
+            "request": "launch", 
+            "module": "uv",
+            "args": ["run", "src/example_app.py"],
+            "console": "integratedTerminal",
+            "env": {
+                "DISPLAY": ":0"
+            }
+        }
+    ]
+}

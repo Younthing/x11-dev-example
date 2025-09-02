@@ -1,0 +1,55 @@
+[project]
+name = "pyside6-dev-env"
+version = "0.1.0"
+description = "PySide6 development environment with noVNC"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.7.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "ipython>=8.0.0",
+    "jupyter>=1.0.0",
+    "black>=23.0.0",
+    "pylint>=2.17.0",
+    "pytest>=7.0.0",
+    "debugpy>=1.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
+# --- 新增部分：明确告诉 Hatchling 代码在哪里 ---
+[tool.hatch.build.targets.wheel]
+# 指定你的 Python 包位于 "src" 目录下
+packages = ["src"]
+# ---------------------------------------------
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "C", "I"]
+ignore = ["E203"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

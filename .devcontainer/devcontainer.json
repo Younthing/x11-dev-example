@@ -1,0 +1,66 @@
+{
+    "name": "PySide6 Development",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "pyside6-dev",
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.debugpy",
+                "ms-toolsai.jupyter",
+                "charliermarsh.ruff",
+                "GitHub.copilot",
+                "eamodio.gitlens",
+                "usernamehw.errorlens",
+                "oderwat.indent-rainbow"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/uv",
+                "python.terminal.activateEnvironment": false,
+                "python.linting.enabled": true,
+                "python.linting.pylintEnabled": true,
+                "python.formatting.provider": "black",
+                "editor.formatOnSave": true,
+                "editor.rulers": [
+                    80,
+                    120
+                ],
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "files.watcherExclude": {
+                    "**/.git/objects/**": true,
+                    "**/.git/subtree-cache/**": true,
+                    "**/node_modules/**": true,
+                    "**/.vscode-server/**": true,
+                    "**/.uv/**": true
+                },
+                "python.analysis.autoSearchPaths": true,
+                "python.analysis.extraPaths": [
+                    "/workspace"
+                ]
+            }
+        }
+    },
+    "forwardPorts": [
+        6080,
+        5900,
+        8888
+    ],
+    "portsAttributes": {
+        "6080": {
+            "label": "noVNC",
+            "onAutoForward": "notify"
+        },
+        "5900": {
+            "label": "VNC",
+            "onAutoForward": "silent"
+        },
+        "8888": {
+            "label": "Jupyter",
+            "onAutoForward": "silent"
+        }
+    },
+    "postCreateCommand": "pip install -e . 2>/dev/null || true",
+    "remoteUser": "root"
+}

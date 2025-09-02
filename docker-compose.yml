@@ -1,0 +1,52 @@
+services:
+  pyside6-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: pyside6-dev-env
+    hostname: pyside6-dev
+    
+    # 端口映射
+    ports:
+      - "6080:6080"   # noVNC web界面
+      - "5900:5900"   # VNC端口（可选）
+      - "8888:8888"   # Jupyter（可选）
+    
+    # 挂载卷
+    volumes:
+      - .:/workspace:cached
+      # 不想要的目录挂空匿名卷
+      # - /workspace/.venv
+      - /workspace/.git
+      - /workspace/.vscode
+      # VSCode server
+      - vscode-server:/root/.vscode-server
+      - vscode-server-insiders:/root/.vscode-server-insiders
+    
+    # 环境变量
+    environment:
+      - DISPLAY=:0
+      - PYTHONPATH=/workspace
+      - QT_X11_NO_MITSHM=1
+      - QT_DEBUG_PLUGINS=0
+    
+    # 资源限制（可选）
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    
+    # 保持容器运行
+    stdin_open: true
+    tty: true
+    
+    # 网络模式（如需要可改为host）
+    # network_mode: host
+
+volumes:
+  vscode-server:
+  vscode-server-insiders:
